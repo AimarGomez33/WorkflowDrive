@@ -1,0 +1,8 @@
+version: "3"
+tunnels:
+  n8n:
+    proto: http
+    addr: n8n:5678
+  kuma:
+    proto: http
+    addr: uptime-kuma:3001

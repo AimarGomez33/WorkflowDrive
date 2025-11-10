@@ -1,0 +1,1999 @@
+{
+  "name": "ChatbotWhatsappVersionFinal",
+  "nodes": [
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "audio/ogg",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "32993800-0edf-42c0-8fb9-9b731bb18116"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5bc8fab4-59b7-4825-8edd-8c7425dad008",
+                    "leftValue": "={{ $json.body.type }}",
+                    "rightValue": "chat",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "087d0f3f-1054-4702-8ee3-9361a5e127ca",
+                    "leftValue": "={{ $json.body.type }}",
+                    "rightValue": "document",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        -3344,
+        2608
+      ],
+      "id": "0cfb97c0-a851-44e5-a432-b03ebf6e0df6",
+      "name": "Message handling"
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "whatsapp",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        -3568,
+        2624
+      ],
+      "id": "b1b6edf4-12b7-44b7-90c3-edf77c6bf91b",
+      "name": "Webhook",
+      "webhookId": "107311d2-5ec7-4d49-ae4d-f37a240aa544"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://apiB64:2000/decode-file",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"base64_data\": \"{{ $json.body.media.base64 }}\",\n  \"filename\": \"output.pdf\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        1664
+      ],
+      "id": "3402e60e-67e5-45c4-b4f3-de0c0ae6c5d9",
+      "name": "HTTP Request5"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "b0b0af61-b0ce-4afc-8e14-61f7ef4b0943"
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "POWERPOINT"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "88f10ac7-0aae-4c1c-9c74-9a19510e0375",
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "WORD",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "8eede45e-2fce-4b4b-a39d-5f9f2198e5be",
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "application/pdf",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "PDF"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5c0257dd-ef41-42e9-95ef-e5b9717060e2",
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "EXCEL"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "247246c0-1c8d-40ee-b107-c6efa09ae544",
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "text/plain",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              },
+              "renameOutput": true,
+              "outputKey": "txt"
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "cd996fa1-c703-478b-8789-a0f378e39cdd",
+                    "leftValue": "={{ $json.body.media.mimetype }}",
+                    "rightValue": "application/x-zip-compressed",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -3120,
+        2560
+      ],
+      "id": "3ebf3972-f8ad-41cf-b7a1-090e62abf261",
+      "name": "Switch1"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://apiB64:2000/decode-file",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"base64_data\": \"{{ $json.body.media.base64 }}\",\n  \"filename\": \"output.pdf\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        2048
+      ],
+      "id": "ee715de0-7396-4562-831a-4e64e153e91d",
+      "name": "HTTP Request6"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://apiB64:2000/decode-file",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"base64_data\": \"{{ $json.body.media.base64 }}\",\n  \"filename\": \"output.pdf\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        2432
+      ],
+      "id": "29127e30-88fc-47e4-8dd1-97eee09e5daf",
+      "name": "HTTP Request7"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://apiB64:2000/decode-file",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"base64_data\": \"{{ $json.body.media.base64 }}\",\n  \"filename\": \"output.xlsx\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        2816
+      ],
+      "id": "00954d06-cc4b-4b5d-99e3-b3680aa393d7",
+      "name": "HTTP Request8"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "d2c08379-294a-4b41-90b0-3d018b03e175"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38383363-b975-45cc-90a8-2136ce1387ac",
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "TE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2448,
+        1568
+      ],
+      "id": "6b69754f-4985-47d0-b84c-ce65a1f4d31a",
+      "name": "Switch4"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX",
+          "mode": "list",
+          "cachedResultName": "InnovacionyDesarrollo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        1472
+      ],
+      "id": "44a3692a-bec9-4582-9f33-22d8ec86a49f",
+      "name": "Upload file2",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH",
+          "mode": "list",
+          "cachedResultName": "TecnologiaEducativa",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        1664
+      ],
+      "id": "38116b34-8d98-4e53-bd0a-96b4f1cba499",
+      "name": "Upload file5",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://apiB64:2000/decode-file",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"base64_data\": \"{{ $json.body.media.base64 }}\",\n  \"filename\": \"output.xlsx\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        3200
+      ],
+      "id": "b6380c30-6b54-4fec-92c2-d4f152d8c4aa",
+      "name": "HTTP Request"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2e484f8-6209-4fb5-8357-b23359b7ef8b",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "b1e5f9d6-64ef-452d-9c98-0d82f99f14a8",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "TE",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        1664
+      ],
+      "id": "01f24f70-318e-49ff-8bf2-2a859d4ddf22",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.text }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1zTTWEFzIDu2nwWvvUB9CDp0v8W0N33gA",
+          "mode": "list",
+          "cachedResultName": "Ceca",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1zTTWEFzIDu2nwWvvUB9CDp0v8W0N33gA"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2448,
+        1760
+      ],
+      "id": "ab9d745b-eda5-4a76-82c5-dce8403ceb0e",
+      "name": "Upload file3",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "d2c08379-294a-4b41-90b0-3d018b03e175"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38383363-b975-45cc-90a8-2136ce1387ac",
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "TE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2448,
+        1952
+      ],
+      "id": "f2f1e25b-cd9c-4d40-b473-0e24128bc8d2",
+      "name": "Switch"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX",
+          "mode": "list",
+          "cachedResultName": "InnovacionyDesarrollo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        1856
+      ],
+      "id": "98d80e67-3cdc-49df-977c-4b1c9c8a6835",
+      "name": "Upload file",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH",
+          "mode": "list",
+          "cachedResultName": "TecnologiaEducativa",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        2048
+      ],
+      "id": "cbff14fe-6cef-4a15-8755-f2390e958f23",
+      "name": "Upload file6",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2e484f8-6209-4fb5-8357-b23359b7ef8b",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "b1e5f9d6-64ef-452d-9c98-0d82f99f14a8",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "TE",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        2048
+      ],
+      "id": "ce35c54c-6116-455f-8e0b-9065841030f1",
+      "name": "If1"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.text }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1zTTWEFzIDu2nwWvvUB9CDp0v8W0N33gA",
+          "mode": "list",
+          "cachedResultName": "Ceca",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1zTTWEFzIDu2nwWvvUB9CDp0v8W0N33gA"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2448,
+        2144
+      ],
+      "id": "06548cfc-e0f3-4a59-b2ee-94580dcd2aaa",
+      "name": "Upload file4",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "d2c08379-294a-4b41-90b0-3d018b03e175"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38383363-b975-45cc-90a8-2136ce1387ac",
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "TE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2448,
+        2336
+      ],
+      "id": "18e3b54f-5403-4a39-8aca-ab6fbeea8248",
+      "name": "Switch5"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX",
+          "mode": "list",
+          "cachedResultName": "InnovacionyDesarrollo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        2240
+      ],
+      "id": "227ce937-5b8c-4c86-98f0-d08b15ff8db4",
+      "name": "Upload file7",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH",
+          "mode": "list",
+          "cachedResultName": "TecnologiaEducativa",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        2432
+      ],
+      "id": "fd2f109b-3e0e-42ad-89bf-b081e38ed3ae",
+      "name": "Upload file8",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2e484f8-6209-4fb5-8357-b23359b7ef8b",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "b1e5f9d6-64ef-452d-9c98-0d82f99f14a8",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "TE",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        2432
+      ],
+      "id": "a7e54b52-1505-48ab-bd2e-5ba5127d787c",
+      "name": "If2"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.text }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1zTTWEFzIDu2nwWvvUB9CDp0v8W0N33gA",
+          "mode": "list",
+          "cachedResultName": "Ceca",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1zTTWEFzIDu2nwWvvUB9CDp0v8W0N33gA"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2448,
+        2528
+      ],
+      "id": "16aa328e-43ce-4959-8b62-d91d5a823733",
+      "name": "Upload file9",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "d2c08379-294a-4b41-90b0-3d018b03e175"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38383363-b975-45cc-90a8-2136ce1387ac",
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "TE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2448,
+        2720
+      ],
+      "id": "996b5b87-c18b-4075-8565-9588149a4484",
+      "name": "Switch6"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX",
+          "mode": "list",
+          "cachedResultName": "InnovacionyDesarrollo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        2624
+      ],
+      "id": "6e0d091f-b47f-471c-b722-2250220c535e",
+      "name": "Upload file10",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH",
+          "mode": "list",
+          "cachedResultName": "TecnologiaEducativa",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        2816
+      ],
+      "id": "180dfd76-654b-49cd-ba44-c707356538f6",
+      "name": "Upload file11",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2e484f8-6209-4fb5-8357-b23359b7ef8b",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "b1e5f9d6-64ef-452d-9c98-0d82f99f14a8",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "TE",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        2816
+      ],
+      "id": "d915b81e-5877-4369-818e-032bb9bb43ec",
+      "name": "If3"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.text }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "18QlxMqGokdqwY9uzOf1XjKng3_3M7faD",
+          "mode": "list",
+          "cachedResultName": "ceca",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/18QlxMqGokdqwY9uzOf1XjKng3_3M7faD"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2448,
+        2912
+      ],
+      "id": "0e40c44a-5c54-43fc-bbc9-8a37c71d389e",
+      "name": "Upload file12",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "d2c08379-294a-4b41-90b0-3d018b03e175"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38383363-b975-45cc-90a8-2136ce1387ac",
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "TE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2448,
+        3104
+      ],
+      "id": "b9eaced4-aa61-4c0e-955f-fd3cd1dd56de",
+      "name": "Switch7"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX",
+          "mode": "list",
+          "cachedResultName": "InnovacionyDesarrollo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        3008
+      ],
+      "id": "a67be72d-bbf2-453b-aafe-dbf90a6a7fbf",
+      "name": "Upload file13",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH",
+          "mode": "list",
+          "cachedResultName": "TecnologiaEducativa",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        3200
+      ],
+      "id": "ba7bdbdf-a010-4b15-ae19-bf508897cbf3",
+      "name": "Upload file14",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2e484f8-6209-4fb5-8357-b23359b7ef8b",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "b1e5f9d6-64ef-452d-9c98-0d82f99f14a8",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "TE",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        3200
+      ],
+      "id": "76400f81-8b1f-4903-bff6-cad3bcd6f944",
+      "name": "If4"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.text }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "18QlxMqGokdqwY9uzOf1XjKng3_3M7faD",
+          "mode": "list",
+          "cachedResultName": "ceca",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/18QlxMqGokdqwY9uzOf1XjKng3_3M7faD"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2448,
+        3296
+      ],
+      "id": "1a57477e-f095-410d-b76a-e125865a525d",
+      "name": "Upload file15",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://apiB64:2000/decode-file",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"base64_data\": \"{{ $json.body.media.base64 }}\",\n  \"filename\": \"output.xlsx\"\n}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        -2896,
+        3584
+      ],
+      "id": "ff98b227-a792-439c-856e-f5a327ab5116",
+      "name": "HTTP Request1"
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "ID",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    },
+                    "id": "d2c08379-294a-4b41-90b0-3d018b03e175"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "38383363-b975-45cc-90a8-2136ce1387ac",
+                    "leftValue": "={{ $json.body.text }}",
+                    "rightValue": "TE",
+                    "operator": {
+                      "type": "string",
+                      "operation": "startsWith"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.3,
+      "position": [
+        -2448,
+        3488
+      ],
+      "id": "cbfb2e96-9ca5-4e1d-aa7c-e61f9965cc92",
+      "name": "Switch8"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX",
+          "mode": "list",
+          "cachedResultName": "InnovacionyDesarrollo",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/194_RPE3b_Sf8XGkzT6FZoweInRqJXFSX"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        3392
+      ],
+      "id": "5b2dad7e-6d60-4c32-9350-b7b59e59e2cb",
+      "name": "Upload file16",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.media.filename }}",
+        "driveId": {
+          "__rl": true,
+          "value": "My Drive",
+          "mode": "list",
+          "cachedResultName": "My Drive",
+          "cachedResultUrl": "https://drive.google.com/drive/my-drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH",
+          "mode": "list",
+          "cachedResultName": "TecnologiaEducativa",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1o_vHB3GRo1TOjvZPYFB6f90VM1DFo5QH"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2224,
+        3584
+      ],
+      "id": "fd86790d-0297-45ef-b0cb-b664ac2609a4",
+      "name": "Upload file17",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "b2e484f8-6209-4fb5-8357-b23359b7ef8b",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "ID",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            },
+            {
+              "id": "b1e5f9d6-64ef-452d-9c98-0d82f99f14a8",
+              "leftValue": "={{ $json.body.text }}",
+              "rightValue": "TE",
+              "operator": {
+                "type": "string",
+                "operation": "startsWith"
+              }
+            }
+          ],
+          "combinator": "or"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        -2672,
+        3584
+      ],
+      "id": "77ba1684-7de7-44f7-9ef4-1ea7c6206e7f",
+      "name": "If5"
+    },
+    {
+      "parameters": {
+        "name": "={{ $('Webhook').item.json.body.text }}",
+        "driveId": {
+          "__rl": true,
+          "mode": "list",
+          "value": "My Drive"
+        },
+        "folderId": {
+          "__rl": true,
+          "value": "18QlxMqGokdqwY9uzOf1XjKng3_3M7faD",
+          "mode": "list",
+          "cachedResultName": "ceca",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/18QlxMqGokdqwY9uzOf1XjKng3_3M7faD"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        -2448,
+        3712
+      ],
+      "id": "3e933481-d537-4033-9fc6-ab38a551ecbd",
+      "name": "Upload file18",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "WuJIZrq0GQnwbzGt",
+          "name": "Google Drive account"
+        }
+      }
+    }
+  ],
+  "pinData": {
+    "Webhook": [
+      {
+        "json": {
+          "headers": {
+            "host": "ae800b55d366.ngrok-free.app",
+            "user-agent": "axios/1.11.0",
+            "content-length": "374",
+            "accept": "application/json, text/plain, */*",
+            "accept-encoding": "gzip, compress, deflate, br",
+            "content-type": "application/json",
+            "x-forwarded-for": "200.57.59.20",
+            "x-forwarded-host": "ae800b55d366.ngrok-free.app",
+            "x-forwarded-proto": "https"
+          },
+          "params": {},
+          "query": {},
+          "body": {
+            "platform": "whatsapp-web.js",
+            "from": "5217711253677@c.us",
+            "to": "5217711270119@c.us",
+            "timestamp": 1762815613,
+            "type": "document",
+            "id": "false_5217711253677@c.us_3EB0A3CA26347A5C77CDFA",
+            "fromMe": false,
+            "raw": {
+              "ack": 1,
+              "deviceType": "android"
+            },
+            "text": "prueba.zip",
+            "media": {
+              "mimetype": "application/x-zip-compressed",
+              "filename": "prueba.zip",
+              "base64": "UEsFBgAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+          },
+          "webhookUrl": "https://ae800b55d366.ngrok-free.app/webhook/whatsapp",
+          "executionMode": "production"
+        }
+      }
+    ]
+  },
+  "connections": {
+    "Message handling": {
+      "main": [
+        [],
+        [],
+        [
+          {
+            "node": "Switch1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook": {
+      "main": [
+        [
+          {
+            "node": "Message handling",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request5": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "HTTP Request1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request7": {
+      "main": [
+        [
+          {
+            "node": "If2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request6": {
+      "main": [
+        [
+          {
+            "node": "If1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request8": {
+      "main": [
+        [
+          {
+            "node": "If3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch4": {
+      "main": [
+        [
+          {
+            "node": "Upload file2",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request": {
+      "main": [
+        [
+          {
+            "node": "If4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Switch4",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch": {
+      "main": [
+        [
+          {
+            "node": "Upload file",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file6",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If1": {
+      "main": [
+        [
+          {
+            "node": "Switch",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch5": {
+      "main": [
+        [
+          {
+            "node": "Upload file7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file8",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If2": {
+      "main": [
+        [
+          {
+            "node": "Switch5",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file9",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch6": {
+      "main": [
+        [
+          {
+            "node": "Upload file10",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file11",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If3": {
+      "main": [
+        [
+          {
+            "node": "Switch6",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file12",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch7": {
+      "main": [
+        [
+          {
+            "node": "Upload file13",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file14",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If4": {
+      "main": [
+        [
+          {
+            "node": "Switch7",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file15",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request1": {
+      "main": [
+        [
+          {
+            "node": "If5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Switch8": {
+      "main": [
+        [
+          {
+            "node": "Upload file16",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file17",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If5": {
+      "main": [
+        [
+          {
+            "node": "Switch8",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Upload file18",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "280479d4-a5e2-4092-9297-d2d0227fd3a1",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "fb2887942f997c73ea712da75808ecf7a833040b80ad936b951209f60654510b"
+  },
+  "id": "zO8dt7J7jdwQKZji",
+  "tags": []
+}

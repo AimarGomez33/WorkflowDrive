@@ -1,0 +1,104 @@
+version: "3.9"
+
+services:
+  postgres_n8n:
+    image: postgres:15-alpine
+    container_name: postgres_n8n
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-n8n}
+      POSTGRES_USER: ${POSTGRES_USER:-n8n}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?define_POSTGRES_PASSWORD}
+    volumes:
+      - pgdata_n8n:/var/lib/postgresql/data
+    networks: [n8n-net]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  n8n:
+    image: n8nio/n8n:latest
+    container_name: n8n
+    restart: unless-stopped
+    depends_on:
+      postgres_n8n:
+        condition: service_healthy
+    environment:
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: postgres_n8n
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_DATABASE: ${POSTGRES_DB:-n8n}
+      DB_POSTGRESDB_USER: ${POSTGRES_USER:-n8n}
+      DB_POSTGRESDB_PASSWORD: ${POSTGRES_PASSWORD}
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?define_N8N_ENCRYPTION_KEY}
+      N8N_HOST: ${N8N_HOST:-example.ngrok-free.app}
+      N8N_PORT: 5678
+      WEBHOOK_URL: ${WEBHOOK_URL:-https://example.ngrok-free.app}
+      N8N_EDITOR_BASE_URL: ${N8N_EDITOR_BASE_URL:-https://example.ngrok-free.app}
+      GENERIC_TIMEZONE: ${GENERIC_TIMEZONE:-America/Mexico_City}
+    networks: [n8n-net]
+    # sin puertos publicados; ngrok accederá por la red interna
+
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:5678/healthz', r=>process.exit(r.statusCode===200?0:1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+  uptime-kuma:
+    image: louislam/uptime-kuma:1
+    container_name: uptime-kuma
+    restart: unless-stopped
+    volumes:
+      - uptime_kuma_data:/app/data
+    networks: [n8n-net]
+    # Kuma escucha en 3001 dentro del contenedor (sin exponer puertos)
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"process.exit(0)\""]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+
+  # Un SOLO contenedor ngrok con DOS túneles (n8n y Kuma)
+  ngrok:
+    image: ngrok/ngrok:latest
+    container_name: ngrok
+    restart: unless-stopped
+    depends_on:
+      n8n:
+        condition: service_healthy
+      uptime-kuma:
+        condition: service_started
+    environment:
+      NGROK_AUTHTOKEN: ${NGROK_AUTHTOKEN:?define_NGROK_AUTHTOKEN}
+    volumes:
+      - ./ngrok.yml:/etc/ngrok.yml:ro
+    command: ["start", "--all", "--config", "/etc/ngrok.yml"]
+    networks: [n8n-net]
+
+  apiB64:
+    build: ./servicios/api-base64
+    container_name: apiBase64
+    expose:
+      - "2000"        # expone el puerto dentro de la red Docker
+    environment:
+      - PORT=2000     # la API debe escuchar en 0.0.0.0:2000
+    networks: [n8n-net]
+
+  nestwts:
+    build: ./servicios/nestWts-main
+    container_name: nestwts
+    expose:
+      - "3000"
+    environment:
+      - N8N_WEBHOOK_URL=https://ae800b55d366.ngrok-free.app/webhook/whatsapp
+    networks: [n8n-net]
+
+networks:
+  n8n-net:
+
+volumes:
+  pgdata_n8n:
+  uptime_kuma_data:
